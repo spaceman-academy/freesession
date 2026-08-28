@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spaceman Academy — Free Session Interest Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#0D1F73;
+    --blue:#1429A0;
+    --blue-soft:#EEF1FC;
+    --blue-mist:#F6F8FD;
+    --ink:#20232B;
+    --ink-soft:#6B7280;
+    --line:#E2E6F5;
+    --white:#FFFFFF;
+    --green:#178A4C;
+    --red:#C0392B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(20,41,160,0.07) 0, transparent 40%),
+      radial-gradient(circle at 90% 85%, rgba(20,41,160,0.06) 0, transparent 45%),
+      var(--blue-mist);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:40px 16px 64px;
+  }
+  .page{
+    width:100%;
+    max-width:560px;
+  }
+  .orbit-header{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:28px 20px 26px;
+    margin-bottom:18px;
+  }
+  .orbit-ring{
+    position:absolute;
+    top:6px;
+    width:140px;
+    height:140px;
+    border:1.5px dashed rgba(20,41,160,0.22);
+    border-radius:50%;
+    z-index:0;
+  }
+  .orbit-ring.r2{
+    width:190px;
+    height:190px;
+    top:-18px;
+    border-color:rgba(20,41,160,0.13);
+  }
+  .orbit-dot{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--blue);
+    top:2px;
+    left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 0 4px var(--blue-mist);
+  }
+  .logo-img{
+    position:relative;
+    z-index:1;
+    height:58px;
+    margin-top:10px;
+  }
+  .eyebrow{
+    position:relative;
+    z-index:1;
+    margin-top:16px;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:1.28rem;
+    color:var(--blue-deep);
+    text-align:center;
+    letter-spacing:0.2px;
+  }
+  .sub{
+    position:relative;
+    z-index:1;
+    margin-top:6px;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    text-align:center;
+    max-width:400px;
+    line-height:1.5;
+  }
+  form.card, .thankyou-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:0 12px 32px -14px rgba(13,31,115,0.18);
+    padding:28px 24px 30px;
+  }
+  .field{
+    margin-bottom:20px;
+  }
+  .field:last-of-type{margin-bottom:0;}
+  label.field-label{
+    display:block;
+    font-weight:600;
+    font-size:0.88rem;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  label.field-label .req{color:var(--red); margin-left:2px;}
+  label.field-label .opt{
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:0.78rem;
+    margin-left:6px;
+  }
+  input[type="text"], input[type="tel"], input[type="email"], textarea{
+    width:100%;
+    border:1.5px solid var(--line);
+    border-radius:11px;
+    padding:11px 13px;
+    font-family:'Inter',sans-serif;
+    font-size:0.94rem;
+    color:var(--ink);
+    background:var(--blue-mist);
+    transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  textarea{resize:vertical; min-height:76px;}
+  input::placeholder, textarea::placeholder{color:#9CA3B5;}
+  input:focus, textarea:focus{
+    outline:none;
+    border-color:var(--blue);
+    background:var(--white);
+    box-shadow:0 0 0 3px rgba(20,41,160,0.12);
+  }
+  .choice-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .choice{
+    position:relative;
+  }
+  .choice input{
+    position:absolute;
+    opacity:0;
+    width:100%;
+    height:100%;
+    margin:0;
+    cursor:pointer;
+  }
+  .choice span{
+    display:inline-flex;
+    align-items:center;
+    padding:9px 15px;
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    font-size:0.86rem;
+    font-weight:500;
+    color:var(--ink);
+    background:var(--blue-mist);
+    transition:all .15s;
+  }
+  .choice input:checked + span{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:var(--white);
+  }
+  .choice input:focus-visible + span{
+    box-shadow:0 0 0 3px rgba(20,41,160,0.25);
+  }
+  .hint{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  button.submit-btn{
+    width:100%;
+    margin-top:6px;
+    background:linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+    color:var(--white);
+    border:none;
+    border-radius:12px;
+    padding:14px;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:1.02rem;
+    letter-spacing:0.2px;
+    cursor:pointer;
+    box-shadow:0 10px 20px -10px rgba(20,41,160,0.55);
+    transition:transform .12s, box-shadow .12s, opacity .12s;
+  }
+  button.submit-btn:hover{transform:translateY(-1px);}
+  button.submit-btn:active{transform:translateY(0);}
+  button.submit-btn:disabled{opacity:0.6; cursor:not-allowed; transform:none;}
+  .error-text{
+    color:var(--red);
+    font-size:0.78rem;
+    margin-top:6px;
+    display:none;
+  }
+  .field.invalid input, .field.invalid textarea{
+    border-color:var(--red);
+    background:#FDF2F1;
+  }
+  .field.invalid .error-text{display:block;}
+  .top-error{
+    background:#FDF2F1;
+    border:1px solid #F2C6C0;
+    color:var(--red);
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:0.85rem;
+    margin-bottom:18px;
+    display:none;
+  }
+  .top-error.show{display:block;}
+
+  .thankyou-card{
+    text-align:center;
+    padding:44px 26px 40px;
+  }
+  .tick{
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:var(--blue-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 18px;
+  }
+  .thankyou-card h2{
+    font-family:'Baloo 2',sans-serif;
+    color:var(--blue-deep);
+    font-size:1.3rem;
+    margin-bottom:10px;
+  }
+  .thankyou-card p{
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    line-height:1.6;
+    max-width:380px;
+    margin:0 auto;
+  }
+  .again-btn{
+    margin-top:22px;
+    background:none;
+    border:1.5px solid var(--line);
+    color:var(--blue);
+    font-weight:600;
+    font-size:0.85rem;
+    padding:9px 18px;
+    border-radius:10px;
+    cursor:pointer;
+  }
+  .again-btn:hover{border-color:var(--blue);}
+
+  @media (max-width:420px){
+    form.card, .thankyou-card{padding:22px 16px 26px; border-radius:16px;}
+    .logo-img{height:48px;}
+    .eyebrow{font-size:1.12rem;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="orbit-header">
+    <div class="orbit-ring r2"></div>
+    <div class="orbit-ring"><div class="orbit-dot"></div></div>
+    <img class="logo-img" src="data:image/png;base64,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" alt="Spaceman Academy for Life Sciences">
+    <div class="eyebrow">Free Live Session — Interest Form</div>
+    <div class="sub">Fill this once. We'll message you on WhatsApp before every free session or webinar we run for CSIR NET JRF, GATE XL/BT &amp; DBT NET.</div>
+  </div>
+
+  <form class="card" id="interestForm" novalidate>
+    <div class="top-error" id="topError">Please check the highlighted fields below.</div>
+
+    <div class="field" id="f-name">
+      <label class="field-label" for="name">Full name<span class="req">*</span></label>
+      <input type="text" id="name" placeholder="e.g. Lakshmi">
+      <div class="error-text">Please enter your name.</div>
+    </div>
+
+    <div class="field" id="f-whatsapp">
+      <label class="field-label" for="whatsapp">WhatsApp number<span class="req">*</span></label>
+      <input type="tel" id="whatsapp" placeholder="10-digit mobile number" inputmode="numeric">
+      <div class="hint">This is how we'll notify you before each free session.</div>
+      <div class="error-text">Please enter a valid 10-digit number.</div>
+    </div>
+
+    <div class="field" id="f-email">
+      <label class="field-label" for="email">Email ID<span class="opt">optional</span></label>
+      <input type="email" id="email" placeholder="you@example.com">
+      <div class="error-text">Please enter a valid email address.</div>
+    </div>
+
+    <div class="field" id="f-exam">
+      <label class="field-label">Which exam are you preparing for?<span class="req">*</span></label>
+      <div class="choice-grid" id="examGrid">
+        <label class="choice"><input type="checkbox" value="CSIR DBT NET JRF"><span>CSIR DBT NET JRF</span></label>
+        <label class="choice"><input type="checkbox" value="GATE XL/BT"><span>GATE XL/BT</span></label>
+        <label class="choice"><input type="checkbox" value="Other"><span>Other</span></label>
+      </div>
+      <div class="error-text">Please select at least one exam.</div>
+    </div>
+
+    <div class="field" id="f-stage">
+      <label class="field-label">Current stage<span class="req">*</span></label>
+      <div class="choice-grid" id="stageGrid">
+        <label class="choice"><input type="radio" name="stage" value="First attempt"><span>First attempt</span></label>
+        <label class="choice"><input type="radio" name="stage" value="Repeater"><span>Repeater</span></label>
+        <label class="choice"><input type="radio" name="stage" value="Just starting"><span>Just starting</span></label>
+      </div>
+      <div class="error-text">Please select your current stage.</div>
+    </div>
+
+    <div class="field" id="f-city">
+      <label class="field-label" for="city">City / location<span class="req">*</span></label>
+      <input type="text" id="city" placeholder="e.g. Chennai">
+      <div class="error-text">Please enter your city.</div>
+    </div>
+
+    <div class="field" id="f-event">
+      <label class="field-label" for="event">Which free session / event are you interested in?<span class="opt">optional</span></label>
+      <input type="text" id="event" placeholder="e.g. Free Cell Biology Crash Session">
+    </div>
+
+    <div class="field" id="f-topic">
+      <label class="field-label" for="topic">Any specific topic you'd like us to cover?<span class="opt">optional</span></label>
+      <textarea id="topic" placeholder="Tell us what would help you most..."></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">Submit my interest</button>
+  </form>
+
+  <div class="thankyou-card" id="thankYou" style="display:none;">
+    <div class="tick">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M4 12.5L9.5 18L20 6" stroke="#1429A0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>Thanks — you're on the list!</h2>
+    <p>We've saved your details. You'll hear from us on WhatsApp before the next free session goes live. Keep an eye on the Spaceman Academy community group too.</p>
+    <button class="again-btn" id="againBtn">Submit another response</button>
+  </div>
+
+</div>
+
+<script>
+// Paste the Web App URL you get after deploying the Google Apps Script (see instructions).
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_KMf0iFRfOgArNNTr3ksyLlGSV9vScIwRbt2FOqNrkENYGKatPfVr4FvWjwed09mmRw/exec';
+
+const form = document.getElementById('interestForm');
+const thankYou = document.getElementById('thankYou');
+const submitBtn = document.getElementById('submitBtn');
+const topError = document.getElementById('topError');
+
+function clearErrors(){
+  document.querySelectorAll('.field.invalid').forEach(f => f.classList.remove('invalid'));
+  topError.classList.remove('show');
+}
+
+function setInvalid(id){
+  document.getElementById(id).classList.add('invalid');
+}
+
+function getChecked(name){
+  return Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(i => i.value);
+}
+
+function getCheckedGrid(gridId){
+  return Array.from(document.querySelectorAll('#'+gridId+' input:checked')).map(i => i.value);
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearErrors();
+
+  const name = document.getElementById('name').value.trim();
+  const whatsapp = document.getElementById('whatsapp').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const exams = getCheckedGrid('examGrid');
+  const stage = getChecked('stage')[0] || '';
+  const city = document.getElementById('city').value.trim();
+  const event = document.getElementById('event').value.trim();
+  const topic = document.getElementById('topic').value.trim();
+
+  let valid = true;
+  if(!name){ setInvalid('f-name'); valid = false; }
+  if(!/^\d{10}$/.test(whatsapp.replace(/\D/g,''))){ setInvalid('f-whatsapp'); valid = false; }
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setInvalid('f-email'); valid = false; }
+  if(exams.length === 0){ setInvalid('f-exam'); valid = false; }
+  if(!stage){ setInvalid('f-stage'); valid = false; }
+  if(!city){ setInvalid('f-city'); valid = false; }
+
+  if(!valid){
+    topError.classList.add('show');
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting…';
+
+  const entry = {
+    name, whatsapp, email, exams, stage, city, event, topic,
+    submittedAt: new Date().toISOString()
+  };
+
+  try{
+    if(GOOGLE_SCRIPT_URL.indexOf('PASTE_YOUR') === 0){
+      throw new Error('Google Script URL not configured');
+    }
+    // Apps Script web apps don't send CORS headers, so we POST as plain text
+    // (avoids a preflight request) and read the response in no-cors mode.
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(entry)
+    });
+    form.style.display = 'none';
+    thankYou.style.display = 'block';
+  }catch(err){
+    console.error('Submit error:', err);
+    topError.textContent = 'Something went wrong saving your response. Please try again.';
+    topError.classList.add('show');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit my interest';
+  }
+});
+
+document.getElementById('againBtn').addEventListener('click', () => {
+  form.reset();
+  document.querySelectorAll('.choice input').forEach(i => i.checked = false);
+  thankYou.style.display = 'none';
+  form.style.display = 'block';
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Submit my interest';
+  clearErrors();
+});
+</script>
+</body>
+</html>
